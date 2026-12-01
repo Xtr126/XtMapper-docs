@@ -1,1 +1,2 @@
-FROM node:18-bullseye
+FROM node:24-bookworm
+RUN corepack enable pnpm

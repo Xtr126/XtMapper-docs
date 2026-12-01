@@ -8,13 +8,12 @@ https://xtr126.github.io/XtMapper-docs
 
 ## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
+Use Node.js 24 and pnpm 11.25.0 to match the GitHub Pages build. Run these commands from the repository root.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm run dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm run build`           | Build your production site to `./dist/`          |
-| `pnpm run preview`         | Preview your build locally, before deploying     |
-| `pnpm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm run astro -- --help` | Get help using the Astro CLI                     |
+| Command | Action |
+| :--- | :--- |
+| `pnpm install --frozen-lockfile` | Installs the dependencies recorded in `pnpm-lock.yaml` |
+| `pnpm run dev` | Serves the docs at `http://localhost:4321/XtMapper-docs/` |
+| `pnpm run build` | Builds the production site in `./dist/` |
+| `pnpm run preview` | Serves the production build locally |
+| `pnpm run astro --help` | Shows the available Astro CLI commands |
