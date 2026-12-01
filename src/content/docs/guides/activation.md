@@ -10,6 +10,8 @@ On a rooted device, choose **Root** on the XtMapper home screen and turn on the 
 
 While the service is running, tap the XtMapper notification to open the editor for the active profile. To stop mapping, turn off the service switch or use **Stop service** on the notification.
 
+![Expanded XtMapper notification showing the active profile and Stop service action](../../assets/activation_notification.png)
+
 ## Start or stop from Quick Settings
 
 After setting up the app, open Android's Quick Settings, edit the tiles, and add **XtMapper**. Tap the tile to start mapping with the selected profile or stop the running service. To choose a different profile while mapping, use the [Switch profile shortcut](../../settings/shortcuts/).

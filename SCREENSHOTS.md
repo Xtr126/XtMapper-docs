@@ -21,7 +21,7 @@ The script uses Android's screenshot command and reports the image size. Review 
 | `settings_tuning.png` | Tuning | Tuning settings with the current control labels and values |
 | `waydroid_startup_command.png` | Waydroid overview | Detected Waydroid mode with the launcher open and **Copy command** visible |
 | `waydroid_rebind_profile.png` | Waydroid overview | **Rebind a copy** flow with a sample binding selected after pressing and releasing a physical key |
-| `activation_service.png` | Activation | Home screen with **Service Active** and the enabled service switch |
+| `activation_service.png` | Waydroid overview | Home screen with **Service Active** and **Input Mode: Waydroid** |
 | `activation_notification.png` | Activation | Expanded XtMapper notification showing **Stop service** |
 | `auto_profile_picker.png` | Auto profiling | Automatic profiling enabled and a sample foreground app with multiple profiles and no designated default |
 
