@@ -17,3 +17,5 @@ Use Node.js 24 and pnpm 11.25.0 to match the GitHub Pages build. Run these comma
 | `pnpm run build` | Builds the production site in `./dist/` |
 | `pnpm run preview` | Serves the production build locally |
 | `pnpm run astro --help` | Shows the available Astro CLI commands |
+
+See the [screenshot guide](SCREENSHOTS.md) for capture commands and the list of screens to update.

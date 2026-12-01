@@ -1,0 +1,35 @@
+# Documentation screenshots
+
+Use a dedicated Waydroid test session and an XtMapper build containing [PR #237](https://github.com/Xtr126/XtMapper/pull/237). Record the APK revision, Waydroid image, density, and resolution so follow-up captures can use the same setup. Use English and keep the theme, orientation, and display size consistent across Android captures. Use a sample profile with generic labels and bindings. Close unrelated notifications and apps before capturing.
+
+## Android UI
+
+On the Waydroid host, use ADB with the running Waydroid session. Run `adb devices -l` and identify the device serial. Open the target screen, let the UI settle, then capture it from the docs checkout. This command also works from a shell on the host over SSH.
+
+```sh
+python3 scripts/capture-screenshot.py --serial DEVICE_SERIAL /tmp/xtmapper-shots/settings_config.png
+```
+
+The script uses Android's screenshot command and reports the image size. Review the staged PNG before copying it to `src/content/assets/`. For an existing image, keep its filename and update its alt text if needed. For a new image, add the Markdown reference in the associated section when you add the asset.
+
+| Asset | Page | State to capture |
+| --- | --- | --- |
+| `settings_config.png` | Auto profiling | Configuration settings with **Disable auto profiling** visible |
+| `settings_mouse_aim.png` | Aiming mode | Mouse Aim gear dialog with **Apply non linear scaling** visible |
+| `settings_shortcuts.png` | Shortcuts | Shortcut settings showing **Mouse Aim** and **Switch profile** |
+| `settings_tuning.png` | Tuning | Tuning settings with the current control labels and values |
+| `waydroid_startup_command.png` | Waydroid overview | Detected Waydroid mode with the launcher open and **Copy command** visible |
+| `waydroid_rebind_profile.png` | Waydroid overview | **Rebind a copy** flow with a sample binding selected after pressing and releasing a physical key |
+| `activation_service.png` | Activation | Home screen with **Service Active** and the enabled service switch |
+| `activation_notification.png` | Activation | Expanded XtMapper notification showing **Stop service** |
+| `auto_profile_picker.png` | Auto profiling | Automatic profiling enabled and a sample foreground app with multiple profiles and no designated default |
+
+The capture command can follow UI Automator navigation if the screens become part of a device test. Keep physical key rebinding and Wayland focus transitions as device steps so they use real compositor input.
+
+## Host compositor
+
+Use the host screenshot tool from the Wayland session to capture the native Waydroid window. With a sample profile mapped, capture the full Waydroid window in a clean workspace and stage it as `waydroid_native_capture.png` for the overview. The transparent capture overlay is intended to be invisible. Use the Android launcher and rebinding images to illustrate the visible setup steps.
+
+Capture the legacy fullscreen example with `cage_xtmapper.sh` and a compatible XtMapper release as `Screenshot_KDE_Plasma_cage-xtmapper_fullscreen.png`. Refresh the Bliss OS VM and Termux screenshots in their own Bliss OS session.
+
+After updating the assets and references, run `pnpm build` and inspect the affected pages at desktop and mobile widths.
