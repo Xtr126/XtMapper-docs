@@ -1,19 +1,17 @@
 ---
 title: Auto profiling
-description: Automatic profile switching based on top level ctivity.
+description: Switch keymap profiles automatically based on the foreground app.
 ---
 
-### Disable/Enable
-Automatic profile switching can be enabled in settings.
-![image](../../assets/settings_config.png)
+## Enable automatic switching
 
-### Top level activity detection
-XtMapper will detect what apps are running currently and automatically switch keymapping accordingly.  
-The server reads current top level activity and sends it to the client with a 5 second interval.
+Open XtMapper settings and turn off **Disable auto profiling**. While the service is running, XtMapper checks the foreground app about every five seconds and switches to its designated profile. If the app has profiles but no designated profile, XtMapper prompts you to choose one. For an app with no profiles, it can prompt you to create one.
 
-### Profiles
-- Multiple profiles for one app can be configured. 
-- User will be prompted to select profile when launching an app if there are multiple profiles. 
-- Or a [shortcut](../../settings/shortcuts) can be configured to switch profiles for running applications.
-- When a profile is in disabled state, keymapping won't work for that specific application.  
+![XtMapper configuration settings](../../assets/settings_config.png)
+
+## Choose profiles manually
+
+**Disable auto profiling** is on by default. In this mode, starting an enabled profile associated with an app can also open that app. With automatic switching enabled, open the app yourself to trigger profile selection.
+
+You can assign a [Switch profile shortcut](../../settings/shortcuts/) to choose a profile while an app is running. To use a disabled profile, enable it from its profile menu first.
 
