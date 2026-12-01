@@ -1,7 +1,9 @@
 ---
-title: Customize window
-description: Customization options for cage_xtmapper window.
+title: Cage window customization
+description: Customize the legacy cage-xtmapper window.
 ---
+These options apply to the [legacy Cage launcher](../1-overview/#legacy-cage-setup).
+
 ## Use a custom width/height
 By default the fullscreen width and height of the output is used.
 Add `--window-width <width> --window-height <height>` to your cage_xtmapper.sh command-line to use a custom width and height.  

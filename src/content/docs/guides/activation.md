@@ -3,6 +3,9 @@ title: Activation
 description: Documentation for activation process.
 ---
 On a rooted device, simply click on start button to activate.
+
+If you're running XtMapper in Waydroid, use the [Waydroid setup guide](../../waydroid/1-overview/).
+
 ## Activation using command
 Open a [root shell](../../blissos/termux) in termux and run the script: 
 ```bash

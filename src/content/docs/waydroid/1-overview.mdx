@@ -1,21 +1,41 @@
 ---
 title: Overview
-description: Waydroid specific instructions for XtMapper.
+description: Set up XtMapper input capture in Waydroid.
 ---
-Xtmapper works by reading input events directly from event nodes created by the Linux kernel input subsystem, for the lowest latency.  
-https://docs.kernel.org/input/input.html  
+XtMapper can capture keyboard and mouse input from the host Wayland compositor while you play in the Waydroid full UI. The native capture client ships in the APK and uses the compositor connection that Waydroid already provides.
 
-This approach doesn't work for waydroid since host event nodes are not available in the waydroid container.  
+:::note[Build availability]
+Native capture requires a development build that includes [XtMapper PR #237](https://github.com/Xtr126/XtMapper/pull/237) or a later release that includes it. If you're using [v2.6.1](https://github.com/Xtr126/XtMapper/releases/tag/v2.6.1), follow the [legacy Cage setup](#legacy-cage-setup).
+:::
 
-Due to the [interest of the community](https://github.com/Xtr126/XtMapper/issues?q=waydroid) we worked on two solutions for waydroid.  
+## Start native capture
 
-First a minimal wayland client that overlays the waydroid window and later a modified version of the cage kiosk wayland compositor to forward input events to XtMapper excluding waydroid.
+1. Start the Waydroid full UI and open XtMapper inside it.
+2. On the XtMapper home screen, tap **Input Mode** and choose **Waydroid** or **Waydroid (detected)**. XtMapper defaults to Waydroid mode on a detected install and preserves an explicit **Root** selection. If Waydroid mode is already selected, tap **Waiting for the Waydroid startup command** to show the launcher.
+3. Select **Copy command**. Paste it into a terminal on your Linux host while Waydroid is running, grant permission when prompted, and keep the terminal open while using XtMapper. If you use polkit, replace `sudo waydroid` with `pkexec /usr/bin/waydroid` in the copied command.
+4. Once XtMapper connects, it may automatically start **Default** if that profile is enabled and has physical key bindings. If mapping stays inactive, select and start an enabled profile with physical key bindings. If the app asks you to update an older profile, [rebind a copy](#rebind-an-existing-profile).
 
-cage-xtmapper should be the most convenient solution, however it has a minimal overhead of running another wayland compositor.  
+The installed app supplies the script path. For a release-package installation in the primary Android user, the command typically looks like this.
 
-Check the README.md in the relevant repository for instructions.  
+```sh
+sudo waydroid shell -- sh '/data/user/0/xtr.keymapper/files/start-waydroid.sh'
+```
 
-import { LinkCard } from '@astrojs/starlight/components';
+## Rebind an existing profile
 
-<LinkCard title="Option 1 - cage-xtmapper" href="https://github.com/Xtr126/cage-xtmapper"/>
-<LinkCard title="Option 2 - wayland-getevent (deprecated)" href="https://github.com/Xtr126/wayland-getevent"/>
+Select **Rebind a copy**, then select each binding you want to change and press and release the corresponding hardware key. Use **Keep remaining key bindings** if their labels match the physical keys you want. Review the bindings and profile name, then choose **Save copy**. XtMapper keeps the original profile available.
+
+## Use and troubleshoot capture
+
+- The transparent capture overlay sits over the Waydroid window. Opening the XtMapper editor releases capture, and closing it resumes capture.
+- If switching windows causes the overlay to lose keyboard focus, XtMapper stops mapping. Return to XtMapper and start mapping again. Keep the capture overlay focused while you play.
+- If XtMapper is waiting for the startup command, copy the command again from the current installation, run it on the Linux host, and check the terminal for an error. If the app reports capture is unavailable, restart the launcher.
+- If the overlay's size or position doesn't match the Waydroid window, check host compositor window rules for `org.xtmapper.WaylandCapture`. Remove any rule that forces the overlay into a size that conflicts with the Waydroid display and run the launcher again. Use your host compositor's controls for the Waydroid window.
+
+For compositor and connection checks, see the [Wayland capture diagnostics](https://github.com/Xtr126/XtMapper/blob/678156e861c4fd21939088a59a7cc8ef15a797af/docs/waydroid-capture-diagnostics.md).
+
+## Legacy Cage setup
+
+For XtMapper builds that predate native capture, use the setup instructions in the [cage-xtmapper repository](https://github.com/Xtr126/cage-xtmapper). The [refresh rate](../2-fps/), [window customization](../4-window-customization/), [fullscreen](../5-fullscreen/), and [terminal logging](../6-disable-logging/) options are for the legacy `cage_xtmapper.sh` script.
+
+The XtMapper maintainer is discontinuing upstream cage-xtmapper maintenance. [Maintainer announcement](https://github.com/Xtr126/XtMapper/pull/237#issuecomment-6717469962)

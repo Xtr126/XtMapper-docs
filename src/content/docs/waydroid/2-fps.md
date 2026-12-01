@@ -1,7 +1,9 @@
 ---
-title: Refresh rate
-description: Change refresh rate or FPS of waydroid.
+title: Cage refresh rate
+description: Change refresh rate or FPS with the legacy cage-xtmapper launcher.
 ---
+
+These options apply to the [legacy Cage launcher](../1-overview/#legacy-cage-setup).
 
 ## Override the refresh rate of waydroid
 Add `--refresh-mhz <value in mHz>` to your cage_xtmapper.sh command-line to override the refresh rate.  
