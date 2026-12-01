@@ -4,10 +4,9 @@ description: In-app settings
 ---
 
 ![image](../../assets/settings_tuning.png)
-- **Mouse sensitivity:** Adjust the speed of the cursor.  
-Changes fast the pointer moves when XtMapper is activated and running.
-- **Scroll speed:** When XtMapper is running it smoothens scrolling.   
-Adjust this slider to change the scrolling speed.
-- **Swide delay:** How fast XtMapper performs touches when using dpad or swipe keys.  
-Try this option if your game doesnt react to swipe keys or dpad emulated touch events.
-- **Floating keys' size:** Increase or decrease the size of floating keys in keymap editor.
+- **Mouse Sensitivity** adjusts how fast the pointer moves while XtMapper is active.
+- **Scroll Speed** adjusts the speed of emulated touch scrolling.
+- **Swipe delay** adjusts how quickly XtMapper sends touch events for D-pad and swipe controls. Try changing it if a game misses those gestures.
+- **Shift transition** sets the default time, in milliseconds, for a Shift Key control to move between touch positions.
+- **Floating keys size** adjusts the size of floating controls in the keymap editor.
+- **Touch Jitter Spread** sets the amount of random variation, in pixels, applied to injected touch positions. Set the slider to zero to turn it off.
