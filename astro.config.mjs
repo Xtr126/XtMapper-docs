@@ -1,10 +1,16 @@
 import { defineConfig, passthroughImageService } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+const base = '/XtMapper-docs';
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://xtr126.github.io',
-	base: '/XtMapper-docs',
+	base,
+	redirects: {
+		'/waydroid': `${base}/waydroid/1-overview/`,
+		'/waydroid/waydroid': `${base}/waydroid/1-overview/`,
+	},
 	image: {
    		service: passthroughImageService(),
  	},
