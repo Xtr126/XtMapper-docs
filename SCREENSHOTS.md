@@ -16,6 +16,7 @@ The script uses Android's screenshot command and reports the image size. Review 
 | --- | --- | --- |
 | `settings_config.png` | Auto profiling | Configuration settings with **Disable auto profiling** visible |
 | `settings_mouse_aim.png` | Aiming mode | Mouse Aim gear dialog with **Apply non linear scaling** visible |
+| `shift_key_editor.png` | Shift Key controls | Two Shift Key markers with the connection between them visible |
 | `settings_shortcuts.png` | Shortcuts | Shortcut settings showing **Mouse Aim** and **Switch profile** |
 | `settings_tuning.png` | Tuning | Tuning settings with the current control labels and values |
 | `waydroid_startup_command.png` | Waydroid overview | Detected Waydroid mode with the launcher open and **Copy command** visible |
