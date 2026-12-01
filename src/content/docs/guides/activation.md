@@ -1,17 +1,30 @@
 ---
 title: Activation
-description: Documentation for activation process.
+description: Start or stop the XtMapper service using root, Shizuku, or ADB.
 ---
-On a rooted device, simply click on start button to activate.
-
 If you're running XtMapper in Waydroid, use the [Waydroid setup guide](../../waydroid/1-overview/).
 
+## Start and stop the service
+
+On a rooted device, choose **Root** on the XtMapper home screen and turn on the service switch. Grant the requested permissions if prompted. The home screen shows **Service Active** or **Service Inactive**.
+
+While the service is running, tap the XtMapper notification to open the editor for the active profile. To stop mapping, turn off the service switch or use **Stop service** on the notification.
+
 ## Activation using command
-Open a [root shell](../../blissos/termux) in termux and run the script: 
+
+Open XtMapper once after installation or an update to generate the startup script for the installed APK. From a [root shell](../../blissos/termux/), run the script.
+
 ```bash
 sh /sdcard/Android/data/xtr.keymapper/files/xtMapper.sh
 ```
-Use start button to start/stop service. When service is running, drag down notification panel and click on the notification to launch editor.
+
+On Android environments that allow shell activation, you can also run the script over ADB from your computer.
+
+```bash
+adb shell sh /sdcard/Android/data/xtr.keymapper/files/xtMapper.sh
+```
+
+For debug builds, use `xtr.keymapper.debug` in the script path.
 
 :::note[Alternate method]  
 ```bash
@@ -22,10 +35,9 @@ Add `--no-auto-launch` to override the default behavior of launching the app.
 Add `--no-logcat` to disable logcat output.
 :::
 
-## Non-rooted devices 
-Since v2.1.2 XtMapper supports non-rooted devices.
-Install Shizuku and authorize XtMapper from Shizuku app. https://shizuku.rikka.app  
-Enable **Use Shizuku** in XtMapper Settings > Advanced.
+## Non-rooted devices
+
+Install and start [Shizuku](https://shizuku.rikka.app/), then select **Shizuku (ADB)** on the XtMapper home screen. Authorize XtMapper when prompted, then turn on the service switch.
 
 ## Why activate?
 In Android, for security reasons user apps are not allowed to access system APIs required for injecting motion (touch) events. Or to read raw input events from the kernel's evdev.  
