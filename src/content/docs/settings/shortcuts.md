@@ -3,7 +3,7 @@ title: Shortcuts
 description: In-app settings
 ---
 
-![image](../../assets/settings_shortcuts.png)
+![XtMapper shortcut settings showing Switch Profile and Mouse Aim](../../assets/settings_shortcuts.png)
 
 - **Launch editor:** Opens the keymap editor overlay.
 - **Pause/Resume:** Stops keymapping temporarily. Revokes exclusive access to mouse devices(evdev).

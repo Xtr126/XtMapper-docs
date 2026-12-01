@@ -3,7 +3,7 @@ title: Tuning
 description: In-app settings
 ---
 
-![image](../../assets/settings_tuning.png)
+![XtMapper tuning controls showing the shift transition and Touch Jitter Spread](../../assets/settings_tuning.png)
 - **Mouse Sensitivity** adjusts how fast the pointer moves while XtMapper is active.
 - **Scroll Speed** adjusts the speed of emulated touch scrolling.
 - **Swipe delay** adjusts how quickly XtMapper sends touch events for D-pad and swipe controls. Try changing it if a game misses those gestures.

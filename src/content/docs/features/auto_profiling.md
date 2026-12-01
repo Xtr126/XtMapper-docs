@@ -7,7 +7,7 @@ description: Switch keymap profiles automatically based on the foreground app.
 
 Open XtMapper settings and turn off **Disable auto profiling**. While the service is running, XtMapper checks the foreground app about every five seconds and switches to its designated profile. If the app has profiles but no designated profile, XtMapper prompts you to choose one. For an app with no profiles, it can prompt you to create one.
 
-![XtMapper configuration settings](../../assets/settings_config.png)
+![XtMapper advanced settings with Disable auto profiling and Touch Coordinate Jitter controls visible](../../assets/settings_config.png)
 
 ## Choose profiles manually
 

@@ -11,11 +11,13 @@ Native capture requires a development build that includes [XtMapper PR #237](htt
 ## Start native capture
 
 1. Start the Waydroid full UI and open XtMapper inside it.
-2. On the XtMapper home screen, tap **Input Mode** and choose **Waydroid** or **Waydroid (detected)**. XtMapper defaults to Waydroid mode on a detected install and preserves an explicit **Root** selection. If Waydroid mode is already selected, tap **Waiting for the Waydroid startup command** to show the launcher.
+2. On the XtMapper home screen, tap **Input Mode** and choose **Waydroid** or **Waydroid (detected)**. XtMapper defaults to Waydroid mode on a detected install and preserves an explicit **Root** selection. If Waydroid mode is already selected and the home screen says **Waiting for the Waydroid startup command**, tap **Fix Now** to open the launcher.
 3. Select **Copy command**. Paste it into a terminal on your Linux host while Waydroid is running, grant permission when prompted, and keep the terminal open while using XtMapper. If you use polkit, replace `sudo waydroid` with `pkexec /usr/bin/waydroid` in the copied command.
 4. Once XtMapper connects, it may automatically start **Default** if that profile is enabled and has physical key bindings. If mapping stays inactive, select and start an enabled profile with physical key bindings. If the app asks you to update an older profile, [rebind a copy](#rebind-an-existing-profile).
 
 The installed app supplies the script path. For a release-package installation in the primary Android user, the command typically looks like this.
+
+![Waydroid startup command dialog with Copy command visible](../../assets/waydroid_startup_command.png)
 
 ```sh
 sudo waydroid shell -- sh '/data/user/0/xtr.keymapper/files/start-waydroid.sh'
