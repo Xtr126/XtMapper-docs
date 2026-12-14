@@ -52,6 +52,12 @@ export default defineConfig({
 						{ autogenerate: { directory: 'waydroid' } }
 					],
 				},
+				{
+					label: 'Developer',
+					items: [
+						{ autogenerate: { directory: 'developer' } }
+					],
+				},
 				// {
 				// 	label: 'Bliss OS',
 				// 	autogenerate: { directory: 'blissos' },
