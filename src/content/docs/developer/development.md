@@ -40,5 +40,6 @@ runner argument:
 ```
 
 For timing or startup failures, capture app and server logs as described in
-[service debugging](../../guides/service-debugging/). See the
-[validation guide](../validation/) for what to include in the PR.
+[service debugging](../../guides/service-debugging/). See
+[CONTRIBUTING.md](https://github.com/Xtr126/XtMapper/blob/dev/CONTRIBUTING.md)
+for pull request guidelines.
