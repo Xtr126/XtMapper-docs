@@ -66,7 +66,7 @@ adb logcat -b main -b system -b crash -d -v threadtime > xtmapper-full.log
     then relaunch the app.
   - **When `adbd` runs as UID 2000 but root is available via `su`**: Run the
     same check and cleanup through `su`
-    (`adb shell su -c '[ -w /proc/sys/vm/drop_caches ] && rm -f /sdcard/Android/data/xtr.keymapper.debug/files/xtMapper.sh && sync && echo 2 > /proc/sys/vm/drop_caches'`),
+    (`adb shell "su -c '[ -w /proc/sys/vm/drop_caches ] && rm -f /sdcard/Android/data/xtr.keymapper.debug/files/xtMapper.sh && sync && echo 2 > /proc/sys/vm/drop_caches'"`),
     then relaunch the app.
   - **Without root**: Do not run the `drop_caches` command. Reboot the device
     or emulator (`adb reboot`) to clear stale filesystem caches without root,
