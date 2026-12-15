@@ -59,10 +59,14 @@ adb logcat -b main -b system -b crash -d -v threadtime > xtmapper-full.log
   reinstalling changes the app's Linux UID, Android's esdfs/FUSE dcache can keep
   a stale dentry for `/sdcard/Android/data/xtr.keymapper.debug/files/xtMapper.sh`.
   If `MainActivity` logs `FileNotFoundException: ... open failed: EACCES`:
-  - **With a root shell (`adb root` or `su`)**: Writing to
+  - **With a root `adbd` shell (`adb root`)**: Writing to
     `/proc/sys/vm/drop_caches` requires a root shell. Verify write access
     first so the script is not removed if the cache step cannot run
     (`adb shell '[ -w /proc/sys/vm/drop_caches ] && rm -f /sdcard/Android/data/xtr.keymapper.debug/files/xtMapper.sh && sync && echo 2 > /proc/sys/vm/drop_caches'`),
+    then relaunch the app.
+  - **When `adbd` runs as UID 2000 but root is available via `su`**: Run the
+    same check and cleanup through `su`
+    (`adb shell su -c '[ -w /proc/sys/vm/drop_caches ] && rm -f /sdcard/Android/data/xtr.keymapper.debug/files/xtMapper.sh && sync && echo 2 > /proc/sys/vm/drop_caches'`),
     then relaunch the app.
   - **Without root**: Do not run the `drop_caches` command. Reboot the device
     or emulator (`adb reboot`) to clear stale filesystem caches without root,
@@ -81,10 +85,13 @@ adb logcat -b main -b system -b crash -d -v threadtime > xtmapper-full.log
    `autoLaunch=true`, delivery of the service Binder, and the activity launch
    result. A successful launch result alone does not prove the app received
    the Binder.
-2. **App receives the shell Binder.** Expect `MainActivity.onCreate` with
-   `shellMarker=true binderPresent=true`, then `setShellServiceBinder` with
-   `alive=true`. If the helper instead falls back to root/Shizuku binding,
-   inspect whether the Binder was absent, dead, or replaced.
+2. **App receives the shell Binder.** Expect `MainActivity.onCreate` to log
+   Binder receipt (`shellMarker=true binderPresent=true`), then hand the Binder
+   to `RemoteServiceHelper.setAuthenticatedShellServiceBinder` (when Android
+   exposes a verified launching UID) or `RemoteServiceHelper.authenticateShellServiceBinder`
+   (challenge callback path) before validating and caching it. If the helper
+   instead falls back to root/Shizuku binding, inspect whether the Binder was
+   absent, dead, or failed verification.
 3. **Profile activation proceeds.** Check `connectRemoteService`, its callback,
    and `disabled`. A live Binder proves connection, not profile activation.
    `profile disabled; startServer skipped` explains why no input service is

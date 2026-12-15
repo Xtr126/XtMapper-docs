@@ -19,10 +19,11 @@ An opt-in coordinator protocol implements one shared `xtmapper-YYYY-MM-DD.log` p
 
 ## Crash reporting (XtCrash)
 
-Crash reporting separates responsibilities between `XtCrash` and `XtMapper`:
+The target crash-reporting design (not an existing integration in `XtMapper`) separates responsibilities between `XtCrash` and `XtMapper`:
 
 - **`XtCrash`** prepares the canonical crash report, constructs destination URLs (such as GitHub/GitLab issue URLs or email/custom destinations), and exposes the prepared report and URL through its public integration contract.
-- **`XtMapper`** handles application logging (`XtLogger`) and session metadata (`Environment.name`), receives the prepared report and URL from `XtCrash`, and preserves the normal Android reporting fallback. `XtMapper` must never reconstruct destination URLs itself.
+- **`XtMapper`** handles application logging (`XtLogger`) and session metadata (`Environment.name`), would receive the prepared report and URL from `XtCrash`, and must retain its existing Android reporting fallbacks. `XtMapper` must never reconstruct destination URLs itself.
+- Before integrating, contributors must verify that the selected `XtCrash` artifact version supports the required routing and report-action APIs.
 
 When integrating a custom report-action handler with `XtCrash`:
 
