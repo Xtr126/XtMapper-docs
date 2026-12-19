@@ -16,7 +16,7 @@ Because input is captured directly on the focused hosted window through standard
   - System-app installation, or
   - XtMapper's ADB `app_process` shell launcher (`RemoteServiceShell`).
 - **No overlay permission required:** Virtual Desktop renders the hosted app, in-window virtual cursor, Controls HUD, and Keymap Editor inside XtMapper's own window hierarchy.
-
+- A build with **[XtMapper PR #237](https://github.com/Xtr126/XtMapper/pull/275)** - **version 3.0.0 or newer**
 ## Getting Started
 
 On the XtMapper home screen, the **Virtual Desktop** card appears directly below the Service Status card:
