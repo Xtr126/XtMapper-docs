@@ -19,7 +19,7 @@ Because input is captured directly on the focused hosted window through standard
 - A build with **[XtMapper PR #275](https://github.com/Xtr126/XtMapper/pull/275)** - **version 3.0.0 or newer**
 ## Getting Started
 
-On the XtMapper home screen, the **Virtual Desktop** card appears directly below the Service Status card:
+Open the **Desktop** (Virtual Desktop) destination from the navigation bar, rail, or drawer:
 
 - **Launch profiles in Virtual Desktop:** Turn this toggle on if you want tapping **Launch** on any profile card to open its target app **maximized** inside Virtual Desktop with that profile automatically active.
 - **Open Desktop:** Opens the full Virtual Desktop workspace. Apps opened from the Start menu open in normal draggable and resizable floating windows.

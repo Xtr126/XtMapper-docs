@@ -21,11 +21,16 @@ The script uses Android's screenshot command and reports the image size. Review 
 | `settings_tuning.png` | Tuning | Tuning settings with the current control labels and values |
 | `waydroid_startup_command.png` | Waydroid overview | Detected Waydroid mode with the launcher open and **Copy command** visible |
 | `waydroid_rebind_profile.png` | Waydroid overview | **Rebind a copy** flow with a sample binding selected after pressing and releasing a physical key |
-| `activation_service.png` | Waydroid overview | Home screen with **Service Active** and **Input Mode: Waydroid** |
+| `activation_service.png` | Activation / Waydroid overview | **Status** destination showing **Service Active** + input mode + navigation rail/drawer (pending refresh for adaptive UI) |
 | `activation_notification.png` | Activation | Expanded XtMapper notification showing **Stop service** |
 | `auto_profile_picker.png` | Auto profiling | Automatic profiling enabled and a sample foreground app with multiple profiles and no designated default |
+| `ui_profiles_adaptive.png` | About / Home (pending capture) | **Profiles** destination on large screen (permanent navigation drawer + adaptive profile grid + Service Status badge) |
+| `ui_logs_screen.png` | Troubleshooting with logs (pending capture) | **Logs** destination showing `XtLogger` status, log directory path, and recent session logs |
+| `ui_virtual_desktop.png` | Virtual Desktop (pending capture) | **Desktop** destination showing Compound toggle and launch button |
 
 The capture command can follow UI Automator navigation if the screens become part of a device test. Keep physical key rebinding and Wayland focus transitions as device steps so they use real compositor input.
+
+> **Pending Waydroid captures (adaptive navigation UI):** `activation_service.png`, `settings_config.png`, `settings_shortcuts.png`, and `settings_tuning.png` need to be refreshed from a Waydroid session running the `feat/adaptive-nav-ui` debug APK, and `ui_profiles_adaptive.png`, `ui_logs_screen.png`, and `ui_virtual_desktop.png` are queued to be captured and linked once staged.
 
 ## Host compositor
 
