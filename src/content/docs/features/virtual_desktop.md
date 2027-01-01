@@ -17,9 +17,10 @@ Because input is captured directly on the focused hosted window through standard
   - XtMapper's ADB `app_process` shell launcher (`RemoteServiceShell`).
 - **No overlay permission required:** Virtual Desktop renders the hosted app, in-window virtual cursor, Controls HUD, and Keymap Editor inside XtMapper's own window hierarchy.
 - A build with **[XtMapper PR #275](https://github.com/Xtr126/XtMapper/pull/275)** - **version 3.0.0 or newer**
+
 ## Getting Started
 
-Open the **Desktop** (Virtual Desktop) destination from the navigation bar, rail, or drawer:
+On builds with the adaptive navigation UI (**[XtMapper PR #291](https://github.com/Xtr126/XtMapper/pull/291)** or newer), open the **Desktop** (Virtual Desktop) destination from the navigation bar, rail, or drawer. On earlier **3.0.0+** builds that predate the adaptive navigation UI, use the Virtual Desktop controls on the main home screen.
 
 - **Launch profiles in Virtual Desktop:** Turn this toggle on if you want tapping **Launch** on any profile card to open its target app **maximized** inside Virtual Desktop with that profile automatically active.
 - **Open Desktop:** Opens the full Virtual Desktop workspace. Apps opened from the Start menu open in normal draggable and resizable floating windows.

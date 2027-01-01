@@ -12,11 +12,11 @@ description: In-app settings
 
 ## Block keyboard input
 
-In Root mode, use the **Block Keyboard** row to choose a key and either **Ctrl** or **Alt** as its modifier. This shortcut is gated to Root mode (it is only available when Root is selected). Press that shortcut during play to toggle whether the physical keyboard is passed through to Android. XtMapper continues to process the keyboard for mapped controls. XtMapper shows a brief message when the keyboard is blocked or unblocked.
+In Root mode, use the **Block Keyboard** row in **Settings** (or the in-game keymap editor overlay) to choose a key and either **Ctrl** or **Alt** as its modifier. This shortcut is gated to Root mode and is hidden when using non-root, Shizuku, or Waydroid modes. Press that shortcut during play to toggle whether the physical keyboard is passed through to Android. XtMapper continues to process the keyboard for mapped controls. XtMapper shows a brief message when the keyboard is blocked or unblocked.
 
 The **Block raw keyboard input** switch in the editor's settings dialog is separate: it enables keyboard grabbing while the service is running, rather than toggling it with a shortcut.
 
-Global shortcut settings can be edited interactively from the **Settings** destination in the main app (slot 4 in the compact bottom bar, navigation rail, or drawer) as well as from the in-game keymap editor overlay.
+All global shortcuts—including modifiers (`Ctrl`/`Alt`), **Mouse Aim**, and **Block Keyboard** (in Root mode)—can be edited directly from the **Settings** destination in the main app (slot 4 in the compact bottom bar, navigation rail, or drawer) as well as from the in-game keymap editor overlay.
 
 ## Desktop App Shortcuts
 
