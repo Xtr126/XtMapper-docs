@@ -6,7 +6,9 @@ If you're running XtMapper in Waydroid, use the [Waydroid setup guide](../../way
 
 ## Start and stop the service
 
-On a rooted device, open the **Status** destination in XtMapper, choose **Root**, and turn on the service switch. Grant the requested permissions if prompted. The **Status** screen shows **Service Active** or **Service Inactive**, and a persistent Service Status pill (or status dot on the navigation rail) stays visible across destinations.
+On a rooted device, open the **Home** destination in XtMapper, choose **Root**, and turn on the service switch. Grant the requested permissions if prompted. The **Home** screen displays a hero status card showing **Active** or **Stopped** alongside an **Environment** summary card, and a persistent status pill (or status dot on the navigation rail) stays visible across destinations.
+
+![XtMapper Home destination showing the service status hero card, Input Mode selector, Environment card, and navigation drawer](../../assets/ui_home_adaptive.png)
 
 While the service is running, tap the XtMapper notification to open the editor for the active profile. To stop mapping, turn off the service switch, press `Ctrl+Shift+S` on desktop keyboards, or use **Stop service** on the notification.
 
@@ -43,7 +45,7 @@ Add `--no-logcat` to disable logcat output.
 
 ## Non-rooted devices
 
-Install and start [Shizuku](https://shizuku.rikka.app/), then select **Shizuku (ADB)** on the **Status** destination in XtMapper. Authorize XtMapper when prompted, then turn on the service switch.
+Install and start [Shizuku](https://shizuku.rikka.app/), then select **Shizuku (ADB)** on the **Home** destination in XtMapper. Authorize XtMapper when prompted, then turn on the service switch.
 
 ## Why activate?
 In Android, for security reasons user apps are not allowed to access system APIs required for injecting motion (touch) events. Or to read raw input events from the kernel's evdev.  
