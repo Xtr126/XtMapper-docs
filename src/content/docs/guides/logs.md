@@ -3,9 +3,11 @@ title: Troubleshooting with logs
 description: Find XtMapper diagnostics, persistent log files, and crash-reporting details.
 ---
 
-If XtMapper fails to start or stops responding to input, scroll to the bottom of the home screen and open **Logs**. The dialog shows whether public file logging is active and where the files are stored.
+If XtMapper fails to start or stops responding to input, open **Logs** from the navigation rail or drawer (on phones, open the navigation menu from the top bar). The dedicated **Logs** screen shows whether public file logging is active, the log directory path, a **Grant access** action when needed, and recent session log files with preview, copy, and share controls.
 
-On Android 11 or later, choose **Grant access** and allow all-files access if you want XtMapper to save log files to shared storage. Return to XtMapper, reproduce the problem, then open the folder shown in **Logs**. Note the time of the incident so you can identify the relevant entries. The app can still run with file logging disabled.
+![XtMapper Logs destination showing active file logging status, log directory path, and recent session logs](../../assets/ui_logs_screen.png)
+
+On Android 11 or later, choose **Grant access** and allow all-files access if you want XtMapper to save log files to shared storage. Return to XtMapper, reproduce the problem, then refresh **Logs** or open the folder shown on screen. Note the time of the incident so you can identify the relevant entries. The app can still run with file logging disabled.
 
 On older Android versions, or when file logging is unavailable, collect diagnostics with [ADB and Logcat](../service-debugging/).
 

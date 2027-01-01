@@ -13,5 +13,7 @@ Open XtMapper settings and turn off **Disable auto profiling**. While the servic
 
 **Disable auto profiling** is on by default. In this mode, starting an enabled profile associated with an app can also open that app. With automatic switching enabled, open the app yourself to trigger profile selection.
 
-You can assign a [Switch profile shortcut](../../settings/shortcuts/) to choose a profile while an app is running. To use a disabled profile, enable it from its profile menu first.
+You can assign a [Switch profile shortcut](../../settings/shortcuts/) to choose a profile while an app is running. To manage or enable a disabled profile, open the **Profiles** destination—on screens 600dp and wider it uses an adaptive two-pane list-detail layout, and on compact phone screens it navigates from the profile list to a dedicated detail view.
+
+![XtMapper Profiles destination in an adaptive two-pane list-detail layout](../../assets/ui_profiles_adaptive.png)
 
